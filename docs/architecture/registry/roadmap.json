@@ -1,0 +1,494 @@
+{
+  "schema": "agentium.registry.roadmap/2",
+  "updated": "2026-12-11",
+  "fronts": [],
+  "milestones": [
+    {
+      "id": "REL-1-0",
+      "title": "LiteSic 1.0 publicado (desktop)",
+      "version": "1.0.0",
+      "status": "concluida"
+    },
+    {
+      "id": "REL-STORE",
+      "title": "LiteSic na Microsoft Store",
+      "status": "em-andamento"
+    }
+  ],
+  "activities": [
+    {
+      "id": "M0",
+      "title": "M0 — Fundação: pastas, Makefile, VS Code, manifest, third_party",
+      "status": "validada-tecnicamente",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "BUILD",
+        "THIRD-PARTY",
+        "RESOURCES"
+      ],
+      "evidence": [
+        "docs/milestones/M0.md"
+      ],
+      "dependsOn": [],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M1",
+      "title": "M1 — Esqueleto: janela sem borda, arrastável, ícone",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "ENTRY",
+        "UI-PLAYER"
+      ],
+      "evidence": [
+        "docs/milestones/M1.md"
+      ],
+      "dependsOn": [
+        "M0"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M2",
+      "title": "M2 — Motor de áudio: abrir/tocar/pausar/parar, posição e duração",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "AUDIO"
+      ],
+      "evidence": [
+        "docs/milestones/M2.md"
+      ],
+      "dependsOn": [
+        "M1"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M3",
+      "title": "M3 — Player principal: LCD, título, seek, volume, balanço, shuffle/repeat",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "UI-PLAYER",
+        "PLAYBACK"
+      ],
+      "evidence": [
+        "docs/milestones/M3.md"
+      ],
+      "dependsOn": [
+        "M2"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M4",
+      "title": "M4 — Visualizador: espectro FFT e osciloscópio",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "UI-PLAYER",
+        "AUDIO"
+      ],
+      "evidence": [
+        "docs/milestones/M4.md"
+      ],
+      "dependsOn": [
+        "M3"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M5",
+      "title": "M5 — Lista de reprodução: adicionar, reordenar, M3U, tags em segundo plano",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "PLAYLIST",
+        "UI-PLAYLIST"
+      ],
+      "evidence": [
+        "docs/milestones/M5.md",
+        "docs/reports/M5-CLOSEOUT-2026-10-11.md"
+      ],
+      "dependsOn": [
+        "M4"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M6",
+      "title": "M6 — Equalizador real de 10 bandas",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "EQ-DSP",
+        "UI-EQ",
+        "AUDIO"
+      ],
+      "evidence": [
+        "docs/milestones/M6.md",
+        "docs/reports/M6-CLOSEOUT-2026-10-11.md"
+      ],
+      "dependsOn": [
+        "M5"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M7",
+      "title": "M7 — Integração das janelas: encaixe, movimento transitivo e compactação",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "UI-DOCKING"
+      ],
+      "evidence": [
+        "docs/milestones/M7.md",
+        "docs/reports/M7-CLOSEOUT-2026-10-11.md"
+      ],
+      "dependsOn": [
+        "M6"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M8",
+      "title": "M8 — Acabamento: atalhos, persistência, portátil, 18 idiomas e tooltips",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "I18N",
+        "UI-RENDER",
+        "ENTRY"
+      ],
+      "evidence": [
+        "docs/milestones/M8.md",
+        "docs/reports/M8-COMPLETION.md"
+      ],
+      "dependsOn": [
+        "M7"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "note": "Validações físicas, assistivas e linguísticas não realizadas são observações futuras não bloqueantes.",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M9",
+      "title": "M9 — Compatibilidade Windows 7–11, x86/x64",
+      "status": "parcial",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "APP"
+      ],
+      "evidence": [
+        "docs/milestones/M9.md",
+        "docs/reports/M9-CLOSEOUT-2026-10-11.md"
+      ],
+      "dependsOn": [
+        "M8"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "note": "Encerrada por decisão do usuário em 2026-10-11 (ADR-0005). Windows 11 confirmado; Windows 7/8/8.1/10 e validação x86/x64 pendentes, não bloqueantes.",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "PERF",
+      "title": "Auditoria geral de desempenho (PERF-DEC-2026-10-12)",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "UI-RENDER",
+        "AUDIO"
+      ],
+      "evidence": [
+        "docs/reports/PERFORMANCE-AUDIT.md"
+      ],
+      "dependsOn": [
+        "M8"
+      ],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "note": "COMPLETE_WITH_CAVEATS: sessão ≥ 60 min, Windows 7–10 e HDD/rede não validados.",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "RECOVERY",
+      "title": "Recuperação da reprodução após perda do dispositivo de áudio",
+      "status": "homologada-usuario",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "AUDIO"
+      ],
+      "evidence": [
+        "docs/reports/PLAYBACK-IDLE-RECOVERY-2026-10-15.md"
+      ],
+      "dependsOn": [],
+      "tasks": [],
+      "version": "1.0.0",
+      "milestone": "REL-1-0",
+      "note": "PASS por decisão do usuário (2026-10-15); desconexão física e sessão de horas a validar.",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "M10",
+      "title": "M10 — Distribuição: builds 32/64, pacote limpo reproduzível, portátil e instalador opcional",
+      "status": "em-andamento",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "PACKAGING",
+        "BUILD"
+      ],
+      "evidence": [
+        "docs/milestones/M10.md",
+        "docs/reports/DESKTOP-RELEASE-2026-11-03.md"
+      ],
+      "dependsOn": [
+        "M9"
+      ],
+      "tasks": [],
+      "note": "Release desktop 1.0.0/1.0.1 publicada; ensaio formal de reprodutibilidade (T1) e validação humana dos ZIPs (T2) em aberto.",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "RM-STORE",
+      "title": "Publicação na Microsoft Store",
+      "status": "em-andamento",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "PACKAGING"
+      ],
+      "evidence": [
+        "docs/STORE-PUBLICATION.md",
+        "docs/STORE-STATUS.json"
+      ],
+      "dependsOn": [
+        "M10"
+      ],
+      "tasks": [],
+      "milestone": "REL-STORE",
+      "note": "MSIX 1.0.0.0 validado localmente (WACK 24/24); Submission 1 em rascunho no Partner Center, sem envio.",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "RM-FIX-1.0.1",
+      "title": "Correção da exportação de playlists (Geral/Favoritas)",
+      "status": "validada-tecnicamente",
+      "origin": "usuario",
+      "requirements": [],
+      "components": [
+        "PLAYLIST",
+        "UI-PLAYLIST"
+      ],
+      "evidence": [
+        "docs/reports/PLAYLIST-EXPORT-1.0.1.md"
+      ],
+      "dependsOn": [],
+      "tasks": [],
+      "version": "1.0.1",
+      "milestone": "REL-1-0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "docs/ROADMAP.md, docs/milestones e PROJECT_STATE.md",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      }
+    },
+    {
+      "id": "RM-CUR-001",
+      "title": "Confirmação de release e downloads públicos da versão 1.0.1",
+      "status": "validada-tecnicamente",
+      "origin": "curador",
+      "requirements": [],
+      "components": [
+        "PACKAGING"
+      ],
+      "evidence": [
+        "docs/evidence/playlist-export-1.0.1/publication.json"
+      ],
+      "dependsOn": [],
+      "tasks": [],
+      "provenance": {
+        "source": "inferido",
+        "by": "curador",
+        "basis": "tarefas concluídas e CHANGELOG",
+        "at": "2026-12-11T12:11:33.490972400+00:00",
+        "reviewed": false
+      },
+      "deliveries": [
+        "Commits depois da versão 1.0.1"
+      ],
+      "version": "1.0.1"
+    },
+    {
+      "id": "RM-AUD-2026-12",
+      "title": "Auditoria de engenharia e adequação ao padrão Agentium",
+      "status": "implementada",
+      "origin": "usuario",
+      "requirements": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "AUD-04",
+        "AUD-05",
+        "AUD-06",
+        "AUD-07",
+        "AUD-08",
+        "AUD-09",
+        "AUD-10",
+        "AUD-11",
+        "AUD-12",
+        "AUD-13"
+      ],
+      "components": [
+        "BUILD",
+        "TESTS",
+        "APP",
+        "UI-PLAYER",
+        "ENTRY"
+      ],
+      "evidence": [
+        "docs/reports/AGENTIUM-AUDIT-2026-12-11.md"
+      ],
+      "dependsOn": [],
+      "tasks": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "pedido do usuário em 2026-12-11",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "requirementReport": "docs/reports/AGENTIUM-AUDIT-2026-12-11.md"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "schema": "agentium.registry.events/1",
+  "events": [
+    {
+      "id": "EV-0001",
+      "date": "2026-12-11",
+      "type": "criacao",
+      "title": "Projeto preparado pelo Agentium (registro arquitetural inicial)",
+      "components": [
+        "APP"
+      ],
+      "version": null,
+      "agent": "agentium-bootstrap",
+      "evidence": [],
+      "commit": null,
+      "detail": null
+    },
+    {
+      "id": "EV-CUR-0001",
+      "date": "2026-09-29",
+      "type": "versao",
+      "title": "Versão 0.1.0 publicada",
+      "components": [],
+      "agent": "curador",
+      "version": "0.1.0",
+      "commit": "38ce395"
+    },
+    {
+      "id": "EV-CUR-0002",
+      "date": "2026-11-03",
+      "type": "versao",
+      "title": "Versão 1.0.0 publicada",
+      "components": [],
+      "agent": "curador",
+      "version": "1.0.0",
+      "commit": "3dcdfda"
+    },
+    {
+      "id": "EV-CUR-0003",
+      "date": "2026-11-03",
+      "type": "versao",
+      "title": "Versão 1.0.1 publicada",
+      "components": [],
+      "agent": "curador",
+      "version": "1.0.1",
+      "commit": "664bca4"
+    },
+    {
+      "id": "EV-0002",
+      "date": "2026-10-11",
+      "type": "homologacao",
+      "title": "M6 — aceite final do equalizador pelo usuário",
+      "components": [
+        "EQ-DSP",
+        "UI-EQ"
+      ],
+      "version": null,
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/M6-CLOSEOUT-2026-10-11.md"
+      ],
+      "commit": null,
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    },
+    {
+      "id": "EV-0003",
+      "date": "2026-10-11",
+      "type": "homologacao",
+      "title": "M7 — aceite humano \"TUDO PASS\" da integração das janelas",
+      "components": [
+        "UI-DOCKING"
+      ],
+      "version": null,
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/M7-CLOSEOUT-2026-10-11.md"
+      ],
+      "commit": null,
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    },
+    {
+      "id": "EV-0004",
+      "date": "2026-10-11",
+      "type": "decisao",
+      "title": "M9 encerrada por decisão do usuário (M9-DEC-2026-10-11)",
+      "components": [
+        "APP"
+      ],
+      "version": null,
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/M9-CLOSEOUT-2026-10-11.md",
+        "docs/decisions/0005-m9-encerramento-por-decisao.md"
+      ],
+      "commit": null,
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    },
+    {
+      "id": "EV-0005",
+      "date": "2026-10-12",
+      "type": "homologacao",
+      "title": "M8 encerrada com aceite humano (M8-DEC-2026-10-12)",
+      "components": [
+        "I18N",
+        "UI-RENDER"
+      ],
+      "version": null,
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/M8-COMPLETION.md"
+      ],
+      "commit": null,
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    },
+    {
+      "id": "EV-0006",
+      "date": "2026-10-12",
+      "type": "decisao",
+      "title": "Auditoria de desempenho aprovada (PERF-DEC-2026-10-12)",
+      "components": [
+        "UI-RENDER",
+        "AUDIO"
+      ],
+      "version": null,
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/PERFORMANCE-AUDIT.md",
+        "docs/decisions/0007-desempenho-d2d-compartilhado-streaming.md"
+      ],
+      "commit": null,
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    },
+    {
+      "id": "EV-0007",
+      "date": "2026-10-15",
+      "type": "correcao",
+      "title": "Recuperação da saída de áudio após perda do dispositivo",
+      "components": [
+        "AUDIO"
+      ],
+      "version": null,
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/PLAYBACK-IDLE-RECOVERY-2026-10-15.md"
+      ],
+      "commit": null,
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    },
+    {
+      "id": "EV-0008",
+      "date": "2026-11-03",
+      "type": "validacao",
+      "title": "Release 1.0.1: 186 casos por arquitetura e 16 inicializações reais PASS",
+      "components": [
+        "PLAYLIST",
+        "PACKAGING"
+      ],
+      "version": "1.0.1",
+      "agent": "Claude Code",
+      "evidence": [
+        "docs/reports/PLAYLIST-EXPORT-1.0.1.md"
+      ],
+      "commit": "664bca4",
+      "detail": "Registrado retroativamente na auditoria de 2026-12-11 a partir do relatório citado."
+    }
+  ]
+}

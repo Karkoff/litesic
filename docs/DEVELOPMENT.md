@@ -12,7 +12,25 @@ gera **Release x64 e x86**, salvo instrução explícita em contrário:
 
 Executáveis: `build/64/release/LiteSic.exe` e
 `build/32/release/LiteSic.exe`. Builds Debug são adicionais e não substituem
-essas entregas. Ver a regra em [AGENT.md](../AGENT.md).
+essas entregas. Ver a regra em [AGENTS.md](../AGENTS.md).
+
+## Testes com JUnit (perfil Agentium) — 11/12/2026
+
+`scripts/test.ps1` compila as suítes (`make test-build` via `scripts/dev.ps1`), executa cada binário com
+limite de tempo (padrão 300 s, encerra a árvore de processos) e grava JUnit em `artifacts/tests/junit.xml`:
+um `testsuite` por executável, um `testcase` por linha `PASS <caso>` e uma falha quando o processo sai com
+código diferente de zero.
+
+```powershell
+./scripts/test.ps1 -Level rapido                         # suítes sem janelas, Release x64 (≈ 15 s sem recompilar)
+./scripts/test.ps1 -Level completo -Architecture 64,32   # todas as suítes, x64 e x86 (desktop interativo)
+./scripts/test.ps1 -Level completo -NoBuild              # reaproveita binários já compilados
+```
+
+Os mesmos níveis estão em `.agentium/project.json` (`testing.levels`) e são executados pela ferramenta
+`executar_testes`. `make test` continua rodando tudo em sequência dentro do MSYS2, sem JUnit.
+Suítes com janelas: `test_eq_window`, `test_i18n_window`, `test_language_window`, `test_m8_remaining`,
+`test_player_window`, `test_playlist_window`, `test_themes`, `test_tooltip` e `test_window_integration`.
 
 ## Saídas separadas de execução e desenvolvimento — 12/10/2026
 
@@ -47,10 +65,10 @@ O comando direto `make` mantém a mesma separação, mas a identificação JSON 
 os logs automáticos são responsabilidade do helper PowerShell.
 
 Esta preparação é anterior à M10: não gera instalador ou pacote de distribuição.
-Resultado e identificação da preparação: [relatório](CLEAN-RUNTIME-2026-10-12.md).
-Release publicada para avaliação humana: [identidades e validação](PRE-DISTRIBUTION-RELEASE-2026-10-12.md).
+Resultado e identificação da preparação: [relatório](reports/CLEAN-RUNTIME-2026-10-12.md).
+Release publicada para avaliação humana: [identidades e validação](reports/PRE-DISTRIBUTION-RELEASE-2026-10-12.md).
 As cinco correções exclusivas dos testes, com 92/92 amostras dirigidas e quatro
-suítes 31/31, estão no [diagnóstico de intermitências](INTERMITTENT-FAILURES-2026-10-12.md).
+suítes 31/31, estão no [diagnóstico de intermitências](reports/INTERMITTENT-FAILURES-2026-10-12.md).
 O verificador Release também observa avanço real da reprodução via MSAA,
 ícone embutido e bibliotecas D2D/DirectWrite, sem instrumentar o aplicativo.
 Ele requer o ambiente Python de automação já documentado e não certifica
@@ -59,8 +77,8 @@ qualidade visual/auditiva ou uso contínuo de dias.
 ## Auditoria integrada M6 — 11/10/2026
 
 Estado atual: **M6 COMPLETE**, após aceite final informado pelo usuário.
-Ver [encerramento e validação final](M6-CLOSEOUT-2026-10-11.md).
-A [validação integrada](M6-INTEGRATED-VALIDATION-2026-10-11.md) permanece
+Ver [encerramento e validação final](reports/M6-CLOSEOUT-2026-10-11.md).
+A [validação integrada](reports/M6-INTEGRATED-VALIDATION-2026-10-11.md) permanece
 como registro histórico da etapa READY_FOR_HUMAN_ACCEPTANCE.
 As seções anteriores à implementação, mantidas abaixo como histórico,
 não descrevem o estado atual do EQ. Para testes sem captura de janelas:
@@ -78,7 +96,7 @@ EQ real integrado ao grafo miniaudio: dez bandas, PRE, bypass, presets,
 persistência e painel com os 36 temas. Quatro builds e suítes passaram:
 20 executáveis, 105 verificações por variante na rodada original. M6 está
 COMPLETE após confirmação do usuário. Ajustes posteriores incluem encaixe
-do EQ/playlist e título rolando no LCD. [Contratos, testes, medições e limites](M6-EQUALIZER-2026-10-11.md).
+do EQ/playlist e título rolando no LCD. [Contratos, testes, medições e limites](reports/M6-EQUALIZER-2026-10-11.md).
 `scripts/dev.ps1 -Action eq-probe` mede o grafo offline;
 `scripts/diagnostics/run_eq_probe.ps1` compara três rodadas com áudio de b27da1e.
 `scripts/gui.ps1 -Action launch -Validation` usa INI/playlist isolados.
@@ -96,9 +114,9 @@ Este procedimento mantém o ambiente usado na M5. A playlist está implementada;
 seu checkpoint manual passou. Os novos temas aguardam aceite visual humano.
 Equalizador (M6) e integração das
 janelas (M7) permanecem planejados. Validação atual:
-[M5-CLOSEOUT-2026-10-11.md](M5-CLOSEOUT-2026-10-11.md), [THEMES.md](THEMES.md)
-e [playlist/menus atuais](PLAYLIST-UI-2026-10-11.md). Histórico do ambiente:
-[VALIDATION-2026-10-10.md](VALIDATION-2026-10-10.md).
+[M5-CLOSEOUT-2026-10-11.md](reports/M5-CLOSEOUT-2026-10-11.md), [THEMES.md](THEMES.md)
+e [playlist/menus atuais](reports/PLAYLIST-UI-2026-10-11.md). Histórico do ambiente:
+[VALIDATION-2026-10-10.md](reports/VALIDATION-2026-10-10.md).
 
 ## Requisitos e escolha da toolchain
 
@@ -116,7 +134,7 @@ no Windows 7. M9 está COMPLETE por decisão explícita do usuário;
 Windows 11 tem funcionamento confirmado. Testes práticos Windows 7/8/8.1/10
 e validação específica x86/x64 ficam para execução futura pelo usuário,
 sem bloquear o avanço nem reabrir automaticamente a milestone.
-Ver [registro M9](M9-CLOSEOUT-2026-10-11.md).
+Ver [registro M9](reports/M9-CLOSEOUT-2026-10-11.md).
 Fontes: [suporte Windows](https://www.msys2.org/docs/windows_support/) e
 [ambientes](https://www.msys2.org/docs/environments/).
 
@@ -201,7 +219,7 @@ do manifest e do ícone. Release usa `-O2`; Debug usa `-g -O0` sem `NDEBUG`.
 Para captura e interação com a interface nativa, consulte
 [GUI-AUTOMATION.md](GUI-AUTOMATION.md). `scripts/gui.ps1` é exclusivo de
 desenvolvimento, tem dependências Python isoladas e foi validado com evidências
-reais em [GUI-VALIDATION-2026-10-11.md](GUI-VALIDATION-2026-10-11.md).
+reais em [GUI-VALIDATION-2026-10-11.md](reports/GUI-VALIDATION-2026-10-11.md).
 
 - `Ctrl+Shift+B`: **Compilar (Debug 64 bits)**.
 - **Terminal > Executar Tarefa**: escolher build ou testes Debug/Release,

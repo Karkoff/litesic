@@ -1,0 +1,67 @@
+{
+  "schema": "agentium.registry.versions/1",
+  "versions": [
+    {
+      "id": "0.1.0",
+      "title": "Versão 0.1.0",
+      "date": "2026-09-29",
+      "status": "publicada",
+      "commits": [
+        "38ce395"
+      ],
+      "docs": [
+        "docs/releases/v0.1.0.md"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "tag do Git resolvida para o commit (git rev-parse <tag>^{commit})",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "note": "Marco interno: M0–M4 (fundação, motor de áudio, player e visualizador) e README; sem pacote publicado."
+    },
+    {
+      "id": "1.0.0",
+      "title": "Versão 1.0.0",
+      "date": "2026-11-03",
+      "status": "publicada",
+      "commits": [
+        "3dcdfda"
+      ],
+      "docs": [
+        "docs/releases/v1.0.0.md",
+        "docs/reports/DESKTOP-RELEASE-2026-11-03.md"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "tag do Git resolvida para o commit (git rev-parse <tag>^{commit})",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "note": "Primeira release desktop estável: ZIPs x64/x86 padrão e portátil."
+    },
+    {
+      "id": "1.0.1",
+      "title": "Versão 1.0.1",
+      "date": "2026-11-03",
+      "status": "publicada",
+      "commits": [
+        "664bca4"
+      ],
+      "docs": [
+        "docs/releases/v1.0.1.md",
+        "docs/reports/PLAYLIST-EXPORT-1.0.1.md"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "tag do Git resolvida para o commit (git rev-parse <tag>^{commit})",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "note": "Correção da exportação de playlists."
+    }
+  ]
+}

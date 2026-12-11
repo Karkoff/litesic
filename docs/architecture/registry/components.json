@@ -1,0 +1,870 @@
+{
+  "schema": "agentium.registry.components/2",
+  "updated": "2026-12-11",
+  "components": [
+    {
+      "id": "APP",
+      "name": "LiteSic",
+      "kind": "aplicacao",
+      "responsibility": "Player de áudio local para Windows 7–11 (x86/x64), inspirado no Winamp: player, equalizador e playlist em painéis encaixáveis, sem runtime extra.",
+      "paths": [],
+      "docs": [
+        "AGENTS.md",
+        "README.md",
+        "PROJECT_STATE.md",
+        "docs/architecture/PLANO-VSCODE.md"
+      ],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "parcial",
+        "evidence": [
+          "docs/reports/DESKTOP-RELEASE-2026-11-03.md",
+          "docs/reports/M9-CLOSEOUT-2026-10-11.md"
+        ],
+        "note": "Windows 11 confirmado; Windows 7/8/8.1/10 e validação específica x86/x64 pendentes (ADR-0005)."
+      },
+      "decisions": [
+        "ADR-0001",
+        "ADR-0005"
+      ],
+      "activities": [],
+      "since": "0.1.0",
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "SRC",
+      "name": "Código-fonte principal",
+      "kind": "camada",
+      "parent": "APP",
+      "responsibility": "Agrupa os módulos C/C++ da aplicação em src/.",
+      "paths": [],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "ENTRY",
+      "name": "Ponto de entrada",
+      "kind": "modulo",
+      "parent": "SRC",
+      "responsibility": "WinMain: instância única, modo portátil, carga de idioma/tema e criação das três janelas.",
+      "paths": [
+        "src/app.cpp"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "RUNTIME",
+        "UI-PLAYER",
+        "UI-PLAYLIST",
+        "UI-EQ",
+        "I18N",
+        "UI-RENDER",
+        "AUDIO"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/reports/PORTABILITY-2026-10-12.md"
+        ]
+      },
+      "decisions": [],
+      "activities": [
+        "M1",
+        "M8"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "RUNTIME",
+      "name": "Runtime e utilitários",
+      "kind": "modulo",
+      "parent": "SRC",
+      "responsibility": "Detecção dinâmica de APIs para manter o binário carregável no Windows 7 e utilitários puros (formatação de tempo, FFT, mapeamentos).",
+      "paths": [
+        "src/runtime.cpp",
+        "src/runtime.h",
+        "src/util.cpp",
+        "src/util.h"
+      ],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/reports/PORTABILITY-2026-10-12.md",
+          "docs/reports/CLEAN-RUNTIME-2026-10-12.md"
+        ]
+      },
+      "decisions": [
+        "ADR-0003"
+      ],
+      "activities": [
+        "M8",
+        "M10"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "AUDIO",
+      "name": "Motor de áudio",
+      "kind": "engine",
+      "parent": "SRC",
+      "responsibility": "Decodifica e reproduz MP3/WAV/FLAC/OGG via miniaudio, aplica o EQ no grafo, fornece amostras ao visualizador e recupera a saída após perda do dispositivo.",
+      "paths": [
+        "src/audio.cpp",
+        "src/audio.h",
+        "src/miniaudio_impl.c",
+        "src/ma_config.h"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "EQ-DSP",
+        "PLAYLIST",
+        "THIRD-PARTY"
+      ],
+      "externalDependencies": [
+        "WASAPI/DirectSound/WinMM (via miniaudio)"
+      ],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/reports/PLAYBACK-IDLE-RECOVERY-2026-10-15.md",
+          "docs/reports/AUDIO-TRANSITION-AUDIT-2026-10-11.md",
+          "docs/reports/PERFORMANCE-AUDIT.md"
+        ],
+        "note": "Desconexão física do fone e sessão de horas ainda não validadas pelo usuário."
+      },
+      "decisions": [
+        "ADR-0002",
+        "ADR-0004",
+        "ADR-0007"
+      ],
+      "activities": [
+        "M2",
+        "M4",
+        "M6"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "EQ-DSP",
+      "name": "Equalizador (DSP e estado)",
+      "kind": "modulo",
+      "parent": "SRC",
+      "responsibility": "Filtros de 10 bandas, pré-amplificação, presets e troca sem bloqueio entre UI e thread de áudio.",
+      "paths": [
+        "src/eq_dsp.cpp",
+        "src/eq_dsp.h",
+        "src/eq_state.cpp",
+        "src/eq_state.h"
+      ],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/reports/M6-CLOSEOUT-2026-10-11.md",
+          "docs/reports/M6-EQUALIZER-2026-10-11.md"
+        ],
+        "note": "Aceite final visual, audível e funcional informado pelo usuário em 2026-10-11."
+      },
+      "decisions": [],
+      "activities": [
+        "M6"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "PLAYBACK",
+      "name": "Controle de reprodução",
+      "kind": "modulo",
+      "parent": "SRC",
+      "responsibility": "Transporte (play/pause/stop/anterior/próxima), shuffle e repeat sobre os índices canônicos da playlist.",
+      "paths": [
+        "src/playback.cpp",
+        "src/playback.h"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "AUDIO",
+        "PLAYLIST"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/reports/PLAYER-ADJUSTMENTS-2026-10-11.md"
+        ]
+      },
+      "decisions": [],
+      "activities": [
+        "M3",
+        "M5"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "PLAYLIST",
+      "name": "Playlist (modelo, E/S e tags)",
+      "kind": "modulo",
+      "parent": "SRC",
+      "responsibility": "Modelo canônico da lista, visão filtrada/favoritas, worker único de disco, M3U/M3U8 e leitura de tags.",
+      "paths": [
+        "src/playlist.cpp",
+        "src/playlist.h",
+        "src/playlist_view.cpp",
+        "src/playlist_view.h",
+        "src/playlist_worker.cpp",
+        "src/playlist_worker.h",
+        "src/m3u.cpp",
+        "src/m3u.h",
+        "src/tags.cpp",
+        "src/tags.h"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "I18N",
+        "THIRD-PARTY"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/reports/M5-CLOSEOUT-2026-10-11.md",
+          "docs/reports/PLAYLIST-EXPORT-1.0.1.md"
+        ],
+        "note": "Checkpoint manual M5 PASS; correção 1.0.1 validada tecnicamente (seletor nativo sem validação visual)."
+      },
+      "decisions": [
+        "ADR-0004"
+      ],
+      "activities": [
+        "M5",
+        "RM-FIX-1.0.1"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "I18N",
+      "name": "Internacionalização",
+      "kind": "modulo",
+      "parent": "SRC",
+      "responsibility": "Catálogos de 18 idiomas com fallback inglês embutido, seleção automática/manual e troca ao vivo.",
+      "paths": [
+        "src/i18n.cpp",
+        "src/i18n.h",
+        "src/i18n_english.h",
+        "src/language_selection.cpp",
+        "src/language_selection.h",
+        "locales",
+        "scripts/i18n_catalogs.py",
+        "docs/I18N-LITERAL-EXCEPTIONS.json",
+        "docs/I18N-STRING-INVENTORY.json"
+      ],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/reports/M8-COMPLETION.md",
+          "docs/reports/M8-T7-LANGUAGE-SELECTION.md"
+        ],
+        "note": "Revisão linguística profissional dos 18 idiomas não realizada."
+      },
+      "decisions": [],
+      "activities": [
+        "M8"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "UI",
+      "name": "Interface",
+      "kind": "subsistema",
+      "parent": "SRC",
+      "responsibility": "Agrupa renderização, janelas e encaixe dos painéis.",
+      "paths": [],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "UI-RENDER",
+      "name": "Renderização, temas e acessibilidade",
+      "kind": "modulo",
+      "parent": "UI",
+      "responsibility": "Recursos Direct2D/DirectWrite compartilhados, 36 temas, escala DPI, tooltips, MSAA, menus e seletor de temas.",
+      "paths": [
+        "src/ui_draw.cpp",
+        "src/ui_draw.h",
+        "src/ui_theme.cpp",
+        "src/ui_theme.h",
+        "src/ui_scale.h",
+        "src/title_scroll.h",
+        "src/ui_tooltip.cpp",
+        "src/ui_tooltip.h",
+        "src/ui_accessibility.cpp",
+        "src/ui_accessibility.h",
+        "src/theme_window.cpp"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "I18N",
+        "EQ-DSP"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/THEMES.md",
+          "docs/reports/M8-T8-TOOLTIPS.md",
+          "docs/reports/PERFORMANCE-AUDIT.md"
+        ],
+        "note": "Aceite visual humano dos tooltips (T8); 36 temas sem aceite individual."
+      },
+      "decisions": [
+        "ADR-0001",
+        "ADR-0007"
+      ],
+      "activities": [
+        "M8"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "UI-DOCKING",
+      "name": "Coordenação e encaixe de janelas",
+      "kind": "modulo",
+      "parent": "UI",
+      "responsibility": "Autoridade da thread de UI sobre as três janelas de topo: encaixe, movimento transitivo, compactação e cobertura de monitores.",
+      "paths": [
+        "src/skin.cpp",
+        "src/skin.h",
+        "src/window_snap.h"
+      ],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/reports/M7-CLOSEOUT-2026-10-11.md"
+        ],
+        "note": "Aceite humano \"TUDO PASS\" em 2026-10-11."
+      },
+      "decisions": [],
+      "activities": [
+        "M7"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "UI-PLAYER",
+      "name": "Janela do player",
+      "kind": "componente",
+      "parent": "UI",
+      "responsibility": "Janela principal sem borda: LCD, título rolando, seek, volume/balanço, transporte, visualizador FFT/osciloscópio e atalhos.",
+      "paths": [
+        "src/mainwnd.cpp",
+        "src/mainwnd.h",
+        "src/ui_player.cpp",
+        "src/ui_player.h",
+        "src/visualizer.cpp",
+        "src/visualizer.h"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "UI-RENDER",
+        "UI-DOCKING",
+        "AUDIO",
+        "PLAYBACK",
+        "I18N",
+        "RUNTIME"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/milestones/M3.md",
+          "docs/milestones/M4.md",
+          "docs/reports/M8-COMPLETION.md"
+        ]
+      },
+      "decisions": [],
+      "activities": [
+        "M1",
+        "M3",
+        "M4"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "UI-PLAYLIST",
+      "name": "Janela da playlist",
+      "kind": "componente",
+      "parent": "UI",
+      "responsibility": "Lista com pesquisa, favoritas, seleção múltipla, arraste, menus de rodapé e importação/exportação M3U.",
+      "paths": [
+        "src/plwnd.cpp",
+        "src/plwnd.h"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "UI-RENDER",
+        "UI-DOCKING",
+        "PLAYLIST",
+        "PLAYBACK",
+        "I18N"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/reports/M5-CLOSEOUT-2026-10-11.md",
+          "docs/reports/PLAYLIST-UI-2026-10-11.md"
+        ]
+      },
+      "decisions": [],
+      "activities": [
+        "M5"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "UI-EQ",
+      "name": "Janela do equalizador",
+      "kind": "componente",
+      "parent": "UI",
+      "responsibility": "Painel do EQ: dez bandas, PRE, ON/OFF, presets e encaixe ao player.",
+      "paths": [
+        "src/eqwnd.cpp",
+        "src/eqwnd.h"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "UI-RENDER",
+        "UI-DOCKING",
+        "EQ-DSP",
+        "AUDIO",
+        "I18N"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "homologado-usuario",
+        "evidence": [
+          "docs/reports/M6-CLOSEOUT-2026-10-11.md"
+        ]
+      },
+      "decisions": [],
+      "activities": [
+        "M6"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "RESOURCES",
+      "name": "Recursos do executável",
+      "kind": "modulo",
+      "parent": "APP",
+      "responsibility": "Ícones, manifest (DPI e compatibilidade Windows 7–11), VERSIONINFO e logotipos.",
+      "paths": [
+        "res",
+        "public"
+      ],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "THIRD-PARTY",
+      "name": "Bibliotecas de terceiros",
+      "kind": "biblioteca",
+      "parent": "APP",
+      "responsibility": "miniaudio v0.11.25 e stb_vorbis v1.22 vendorizados (versões e licenças em third_party/README.md).",
+      "paths": [
+        "third_party"
+      ],
+      "docs": [],
+      "dependsOn": [],
+      "externalDependencies": [
+        "miniaudio",
+        "stb_vorbis"
+      ],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [
+        "ADR-0002"
+      ],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "TESTS",
+      "name": "Suítes de teste",
+      "kind": "infraestrutura",
+      "parent": "APP",
+      "responsibility": "Testes C/C++ de lógica e de janelas reais, fixtures de áudio e macros CASE/CHECK.",
+      "paths": [
+        "tests"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "SRC"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [
+        "ADR-0008"
+      ],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "BUILD",
+      "name": "Build e verificação",
+      "kind": "infraestrutura",
+      "parent": "APP",
+      "responsibility": "Makefile por variante (x64/x86, Release/Debug), toolchain MSYS2 isolada, executor de testes com JUnit e configuração do VS Code.",
+      "paths": [
+        "Makefile",
+        "scripts/dev.ps1",
+        "scripts/test.ps1",
+        "scripts/clean-runtime.ps1",
+        "Litesic.code-workspace"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "SRC",
+        "TESTS"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/reports/CLEAN-RUNTIME-2026-10-12.md"
+        ]
+      },
+      "decisions": [
+        "ADR-0003",
+        "ADR-0006",
+        "ADR-0008"
+      ],
+      "activities": [
+        "RM-AUD-2026-12"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "PACKAGING",
+      "name": "Distribuição",
+      "kind": "infraestrutura",
+      "parent": "APP",
+      "responsibility": "ZIPs desktop x64/x86 padrão e portátil, pacote MSIX e ativos da Microsoft Store, licenças.",
+      "paths": [
+        "packaging",
+        "scripts/package-desktop.ps1",
+        "scripts/package-store.ps1",
+        "scripts/store-assets.ps1",
+        "scripts/store-assets.py",
+        "scripts/install-store-validation.ps1",
+        "scripts/test-store-wack.ps1",
+        "docs/STORE-PUBLICATION.md",
+        "docs/STORE-STATUS.json"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "BUILD",
+        "RESOURCES",
+        "I18N"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "validado-tecnicamente",
+        "evidence": [
+          "docs/reports/DESKTOP-RELEASE-2026-11-03.md",
+          "docs/evidence/desktop-release-2026-11-03/publication.json"
+        ],
+        "note": "Store: Submission 1 em rascunho, sem publicação."
+      },
+      "decisions": [],
+      "activities": [
+        "M10",
+        "RM-STORE",
+        "RM-CUR-001"
+      ],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "GUI-AUTOMATION",
+      "name": "Automação de GUI",
+      "kind": "infraestrutura",
+      "parent": "APP",
+      "responsibility": "Captura e entrada restritas ao LiteSic para validação visual (pywinauto) e capturas da Store.",
+      "paths": [
+        "scripts/gui.ps1",
+        "scripts/gui"
+      ],
+      "docs": [
+        "docs/GUI-AUTOMATION.md"
+      ],
+      "dependsOn": [
+        "BUILD"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "DIAGNOSTICS",
+      "name": "Probes e diagnósticos",
+      "kind": "infraestrutura",
+      "parent": "APP",
+      "responsibility": "Probes de desempenho, memória, EQ, recuperação de saída e acessibilidade; empacotadores de evidências.",
+      "paths": [
+        "scripts/diagnostics"
+      ],
+      "docs": [],
+      "dependsOn": [
+        "SRC"
+      ],
+      "externalDependencies": [],
+      "implementation": "implementado",
+      "homologation": {
+        "state": "nao-aplicavel",
+        "evidence": []
+      },
+      "decisions": [],
+      "activities": [],
+      "provenance": {
+        "source": "declarado",
+        "by": "Claude Code",
+        "basis": "auditoria 2026-12-11: includes de src/ e relatórios em docs/reports (revisão do registro inicial)",
+        "at": "2026-12-11T12:30:00Z",
+        "reviewed": false
+      },
+      "updated": "2026-12-11"
+    }
+  ],
+  "coverage": {
+    "exclude": [
+      "docs",
+      ".agents",
+      ".claude",
+      ".agentium",
+      ".github",
+      ".vscode",
+      "README.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CHANGELOG.md",
+      ".gitignore",
+      ".gitattributes",
+      "LICENSE",
+      "PROJECT_STATE.md"
+    ]
+  }
+}
