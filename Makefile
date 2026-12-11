@@ -96,7 +96,7 @@ $(DIAG_DIR)/eq-probe.exe: scripts/diagnostics/eq_probe.cpp $(TEST_LOGIC_OBJS) $(
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DLITESIC_TEST $(LDFLAGS) -o $@ $< $(TEST_LOGIC_OBJS) $(TEST_UI_OBJS) $(LDLIBS) -lpsapi
 
-# Pre-distribution performance audit probe (docs/PERFORMANCE-AUDIT.md).
+# Pre-distribution performance audit probe (docs/reports/PERFORMANCE-AUDIT.md).
 $(DIAG_DIR)/perf-probe.exe: scripts/diagnostics/perf_probe.cpp $(TEST_LOGIC_OBJS) $(TEST_UI_OBJS) $(RC_OBJ)
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DLITESIC_TEST $(LDFLAGS) -o $@ $< $(TEST_LOGIC_OBJS) $(TEST_UI_OBJS) $(RC_OBJ) $(LDLIBS) -lpsapi
@@ -153,7 +153,10 @@ $(TEST_DIR)/test-%.exe: tests/%.cpp $(TEST_LOGIC_OBJS) Makefile
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DLITESIC_TEST $(DEPFLAGS) -MF $(@:.exe=.d) $(LDFLAGS) -o $@ $< $(TEST_LOGIC_OBJS) $(TEST_EXTRA_OBJS) $(LDLIBS)
 
-test: $(TEST_BINS) test-locales
+# Compila as suites sem executa-las (usado por scripts/test.ps1, que gera JUnit).
+test-build: $(TEST_BINS) test-locales
+
+test: test-build
 	@set -e; for t in $(TEST_BINS); do echo "==> $$t"; "$$t"; done
 	@echo "All tests passed."
 
@@ -164,4 +167,4 @@ clean:
 	rm -f -- $(OBJS) $(OBJS:.o=.d) $(OBJ_DIR)/audio-test.o $(OBJ_DIR)/audio-test.d $(OBJ_DIR)/miniaudio_impl-test.o $(OBJ_DIR)/miniaudio_impl-test.d $(TEST_BINS) $(TEST_BINS:.exe=.d) $(DIAG_DIR)/eq-probe.exe $(DIAG_DIR)/perf-probe.exe $(DIAG_DIR)/output-recovery-probe.exe $(TARGET)
 
 -include $(CPP_OBJS:.o=.d) $(MA_OBJ:.o=.d) $(OBJ_DIR)/audio-test.d $(OBJ_DIR)/miniaudio_impl-test.d $(TEST_BINS:.exe=.d)
-.PHONY: all test run clean locales test-locales diagnostic-locales perf-probe eq-probe output-recovery-probe
+.PHONY: all test test-build run clean locales test-locales diagnostic-locales perf-probe eq-probe output-recovery-probe
