@@ -493,7 +493,7 @@ BOOL Audio_Load(const wchar_t* path)
      * 502 MiB, a 1.3 GB WAV failed to load on x86, and the UI thread read the
      * entire file. Smaller files (every 4-minute track up to 96 kHz/24-bit FLAC,
      * 56 MiB) stay in memory: seeks and slider scrubbing remain gapless, while
-     * each stream seek renders about 10 ms of silence. docs/PERFORMANCE-AUDIT.md */
+     * each stream seek renders about 10 ms of silence. docs/reports/PERFORMANCE-AUDIT.md */
     const __int64 streamThreshold = 64ll * 1024 * 1024;
     g_audio.streamed = fileSize > streamThreshold;
     result = ma_sound_init_from_file_w(&g_audio.engine, path,

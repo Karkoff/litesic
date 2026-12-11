@@ -1,6 +1,6 @@
 # Evidências — Auditoria Geral de Desempenho (12/10/2026)
 
-Resultados brutos (JSON Lines) usados em [PERFORMANCE-AUDIT.md](../../PERFORMANCE-AUDIT.md).
+Resultados brutos (JSON Lines) usados em [PERFORMANCE-AUDIT.md](../../reports/PERFORMANCE-AUDIT.md).
 "before" = referência `9b2689b` reconstruída; "after"/"final" = correções aprovadas.
 
 | Arquivos | Origem | Conteúdo |

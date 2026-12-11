@@ -45,7 +45,7 @@ restrição da auditoria M6 abaixo. A suíte automatizada continua usando
 `LITESIC_NO_CAPTURE=1`; a inspeção interativa representativa usa o helper
 existente com `-Validation`, sem abrir o perfil pessoal.
 Resultados, tentativas interrompidas e limites:
-[M7-INTEGRATED-VALIDATION.md](M7-INTEGRATED-VALIDATION.md).
+[M7-INTEGRATED-VALIDATION.md](reports/M7-INTEGRATED-VALIDATION.md).
 
 ## Auditoria integrada sem capturas — 11/10/2026
 
@@ -57,7 +57,7 @@ Use `$env:LITESIC_NO_CAPTURE='1'` antes das suítes: imagens/pixels de janelas
 ficam pendentes e são indicados no log; os demais testes continuam executando.
 Desenho sintético em Canvas e pintura normal WM_PAINT não capturam janelas.
 O probe de desempenho agora usa RedrawWindow, sem PrintWindow nem arquivos
-de imagem. [Relatório e evidências atuais](M6-INTEGRATED-VALIDATION-2026-10-11.md).
+de imagem. [Relatório e evidências atuais](reports/M6-INTEGRATED-VALIDATION-2026-10-11.md).
 
 ## M6 — EQ real e sessão isolada
 
@@ -70,9 +70,9 @@ agora reconhece `LiteSic.EqualizerWnd` como dono permitido no mesmo processo.
 O EQ tem dez bandas e PRE reais, ON/OFF, presets, curva e teclado. Capturas
 interativas de arraste, ON, Rock, restauração e temas; integridade das 36
 paletas nas quatro variantes e medições estão no
-[relatório M6](M6-EQUALIZER-2026-10-11.md). O painel antigo indisponível descrito
+[relatório M6](reports/M6-EQUALIZER-2026-10-11.md). O painel antigo indisponível descrito
 nas seções históricas abaixo foi substituído. O usuário confirmou o funcionamento da M6; a rodada posterior de encaixe
-e alinhamento está em [WINDOW-SNAP](WINDOW-SNAP-2026-10-11.md).
+e alinhamento está em [WINDOW-SNAP](reports/WINDOW-SNAP-2026-10-11.md).
 
 ## Temas — validação atual em 11/10/2026
 
@@ -82,7 +82,7 @@ mantém o modelo de categorias. A ação `theme` usa mensagens escalares desse
 controle para voltar a Todos e seleciona o tema no ListBox visível, mantendo
 as guardas de processo/proprietário/observação. Menus do seletor também são
 reconhecidos como pertencentes ao alvo. Nova rodada: 356 verificações, 27
-guardas e 14 capturas. [Relatório](PLAYLIST-UI-2026-10-11.md).
+guardas e 14 capturas. [Relatório](reports/PLAYLIST-UI-2026-10-11.md).
 O pacote atual é auditado por `scripts/diagnostics/package_adjustments.py`;
 o pacote `themes` abaixo preserva a etapa anterior ao novo rodapé/seletor.
 
@@ -121,7 +121,7 @@ janela, capturar a interface GDI e enviar mouse/teclado ao processo de teste.
 Foi demonstrado no Windows 11 nas quatro variantes x86/x64 Debug/Release.
 Não depende da árvore de
 acessibilidade dos controles personalizados. O relatório da prova está em
-[GUI-VALIDATION-2026-10-11.md](GUI-VALIDATION-2026-10-11.md).
+[GUI-VALIDATION-2026-10-11.md](reports/GUI-VALIDATION-2026-10-11.md).
 
 ## Ferramentas e instalação
 
@@ -273,7 +273,7 @@ tentativa de enviar um HGLOBAL de outro processo não acrescentou faixas e foi
 retirada do helper: isso não é evidência de drop funcional. O gesto com o
 Explorer permanece no checklist manual, sem automatizar outras janelas.
 
-Resultados e capturas: [validação da M5](M5-VALIDATION-2026-10-11.md).
+Resultados e capturas: [validação da M5](reports/M5-VALIDATION-2026-10-11.md).
 
 Após reproduzir os cenários, `scripts/gui/verify_m5.py` audita os registros e
 imagens, sem enviar entrada. Ele verifica hashes, identidade das quatro
@@ -305,7 +305,7 @@ OCR, não verifica qualidade audível e não substitui testes funcionais complet
 
 ### Encerramento da M5
 
-A rodada atual está em [M5-CLOSEOUT-2026-10-11.md](M5-CLOSEOUT-2026-10-11.md),
+A rodada atual está em [M5-CLOSEOUT-2026-10-11.md](reports/M5-CLOSEOUT-2026-10-11.md),
 com 33 PNGs selecionados e manifesto em `docs/evidence/m5-closeout/`.
 Esse pacote versionável complementa os artefatos temporários ignorados abaixo.
 Não inclui a playlist pessoal usada como backup.
@@ -356,7 +356,7 @@ principal ou playlist pertencente ao principal. Janelas alheias são recusadas.
 `scripts/gui/capture_language_selection.ps1` captura os 18 idiomas nas cinco
 janelas já abertas em uma sessão isolada. Não abre diálogos por comandos
 arbitrários. Inspecionar resultados, não apenas retorno de execução.
-32 guardas atuais; [evidências e limites T7](M8-T7-LANGUAGE-SELECTION.md).
+32 guardas atuais; [evidências e limites T7](reports/M8-T7-LANGUAGE-SELECTION.md).
 
 ## Computer Use nativo — disponibilidade
 

@@ -30,7 +30,7 @@ Nenhum commit/push. Não efetue `reset --hard`, `clean -fd`, checkout destrutivo
 
 Antes de codificar:
 
-- Leia `docs/ROADMAP.md`, `README.md`, `docs/DEVELOPMENT.md`, `docs/VALIDATION-2026-10-10.md`, `docs/GUI-AUTOMATION.md`, `docs/GUI-VALIDATION-2026-10-11.md` e `docs/PLAYER-ADJUSTMENTS-2026-10-11.md` se existirem.
+- Leia `docs/ROADMAP.md`, `README.md`, `docs/DEVELOPMENT.md`, `docs/reports/VALIDATION-2026-10-10.md`, `docs/GUI-AUTOMATION.md`, `docs/reports/GUI-VALIDATION-2026-10-11.md` e `docs/reports/PLAYER-ADJUSTMENTS-2026-10-11.md` se existirem.
 - Inspecione `git status`, branch, commits e diffs não registrados; separe modificações de infraestrutura, playlist, reprodução e UI. Faça inventário, sem reverter nada.
 - Inspecione `src/` e Makefile, identifique arquivos/contratos responsáveis por janela, mensagens, layout, pintura, entrada, playlist, visualizador e áudio.
 - Execute build/testes de referência e capture o **antes** com o auxiliar gráfico. Registre dimensões reais, posicionamento, DPI e comportamentos existentes.
@@ -182,7 +182,7 @@ Cobertura esperada:
 7. EQ: bypass, Flat, ganhos, presets e troca de sample rate quando implementado.
 8. Visualizador FFT/OSC alimentado por dados reais e sem regressões no callback.
 9. DPI, textos longos, janela compacta, erro de abertura e lista vazia.
-10. Windows 7 marcado como **PENDENTE DE TESTES PRÁTICOS**, não PASS por análise estática. M9 está COMPLETE por decisão explícita do usuário; testes Windows 7/8/8.1/10 e validação específica x86/x64 serão realizados futuramente pelo usuário, sem bloquear o avanço ou reabrir automaticamente M9. Windows 11 tem funcionamento confirmado. Alvo: Windows 7–11, x86/x64. Ver [decisão M9](../M9-CLOSEOUT-2026-10-11.md).
+10. Windows 7 marcado como **PENDENTE DE TESTES PRÁTICOS**, não PASS por análise estática. M9 está COMPLETE por decisão explícita do usuário; testes Windows 7/8/8.1/10 e validação específica x86/x64 serão realizados futuramente pelo usuário, sem bloquear o avanço ou reabrir automaticamente M9. Windows 11 tem funcionamento confirmado. Alvo: Windows 7–11, x86/x64. Ver [decisão M9](../reports/M9-CLOSEOUT-2026-10-11.md).
 
 Automação gráfica: usar `docs/GUI-AUTOMATION.md` e `scripts/gui.ps1` conforme **sintaxe real do repositório**, sem inventar flags; operar só na instância do LiteSic iniciada pelo auxiliar; manter aprovações da plataforma, não desabilitar sandbox. Capturar `antes`, `player-reproduzindo`, `player-pausado`, `player-sem-faixa`, `playlist-vazia`, `playlist-populada`, `docking-encaixado`, `docking-solto`, `eq`, `dpi-100` e `dpi-200` (quando realizáveis). Salvar artefatos em diretório de evidências de build ignorado pelo Git, com paths no relatório; não versionar mídia de teste sem justificativa/licença. A inspeção visual pelo agente e o aceite estético humano são coisas diferentes; **não declarar PASS humano sem intervenção do usuário**.
 

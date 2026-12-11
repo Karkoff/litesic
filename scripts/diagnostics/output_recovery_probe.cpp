@@ -1,4 +1,4 @@
-// Real-device check of output recovery (docs/PLAYBACK-IDLE-RECOVERY-2026-10-15.md).
+// Real-device check of output recovery (docs/reports/PLAYBACK-IDLE-RECOVERY-2026-10-15.md).
 // Uses the default WASAPI endpoint and a silent fixture: nothing is audible.
 // It cannot invalidate the endpoint itself; it leaves the device stopped,
 // the state a lost endpoint produces, and verifies restart and recreation.

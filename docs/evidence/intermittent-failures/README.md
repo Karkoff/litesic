@@ -1,7 +1,7 @@
 # Evidências das cinco intermitências
 
 Arquivos preservados intencionalmente para sustentar o diagnóstico de
-[12/10/2026](../../INTERMITTENT-FAILURES-2026-10-12.md):
+[12/10/2026](../../reports/INTERMITTENT-FAILURES-2026-10-12.md):
 
 - `run-summary.json`: todas as amostras, incluindo reprovações e experimentos.
 - `final-validation.json`, `final-*.json` e logs associados: validação final.

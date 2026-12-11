@@ -4,7 +4,7 @@ Nota de consolidação M8: o corpo deste plano preserva o corte histórico da
 migração visual. M6 já entregou EQ/DSP funcional e aceito; M7 está COMPLETE;
 M8-T6–T8 estão COMPLETE, T7 PASS humano e T8 TUDO PASS. As menções históricas
 a DSP/tooltips indisponíveis não descrevem o código atual. Pendências reais de
-DPI, legibilidade e acessibilidade: [auditoria integral M8](../M8-REMAINING-REQUIREMENTS-AUDIT.md).
+DPI, legibilidade e acessibilidade: [auditoria integral M8](../reports/M8-REMAINING-REQUIREMENTS-AUDIT.md).
 
 Referência PNG aberta e inspecionada em 11/10/2026, antes de alterar fontes.
 A especificação fornecida existe como `LITESIC-UI-UX-PROMPT-CODEX.md`;
@@ -63,7 +63,7 @@ Windows 11: funcionamento confirmado. Windows 7/8/8.1/10: testes práticos
 pendentes; validação específica x86/x64 pendente. O alvo permanece
 Windows 7–11, x86/x64. O usuário fará os testes restantes futuramente,
 sem bloquear o avanço nem reabrir automaticamente M9. M10 mantém as
-demais dependências; ver [decisão M9](../M9-CLOSEOUT-2026-10-11.md).
+demais dependências; ver [decisão M9](../reports/M9-CLOSEOUT-2026-10-11.md).
 Não alterar checkboxes históricos por aprovação visual do agente.
 
 Renderização D2D 1.0 em ID2D1DCRenderTarget mantém PrintWindow e fallback

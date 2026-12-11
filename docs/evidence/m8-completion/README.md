@@ -2,7 +2,7 @@
 
 Estado definitivo: **M8 — COMPLETE; aceite humano PASS (12/10/2026)**.
 Decisão expressa do usuário: **M8-DEC-2026-10-12**.
-[Relatório e observações futuras](../../M8-COMPLETION.md). Base técnica `6ae73fd`;
+[Relatório e observações futuras](../../reports/M8-COMPLETION.md). Base técnica `6ae73fd`;
 evidências originais preservadas para publicação em `origin/master`. Logs, hashes
 e status abaixo são históricos da validação técnica anterior ao encerramento.
 Nenhum teste ou auditoria repetido. Perfis exclusivamente em build.

@@ -2,7 +2,7 @@
 
 Execução em 11/10/2026, America/Sao_Paulo; eventos em UTC 12/10.
 [Manifesto com hashes e métricas](manifest.json), [eventos gráficos](events.json),
-[relatório](../../M8-T8-TOOLTIPS.md), [inventário](../../M8-T8-CONTROL-INVENTORY.md).
+[relatório](../../reports/M8-T8-TOOLTIPS.md), [inventário](../../reports/M8-T8-CONTROL-INVENTORY.md).
 
 - Quatro builds e suítes completas PASS, 179 casos por variante, 716 no total.
 - Contagem: 152 casos C++ + 4 FFT + 6 mapeamento + 6 ring buffer + 10 FormatTime + 1 smoke.

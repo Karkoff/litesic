@@ -133,9 +133,9 @@ make ARCH=32 DEBUG=0  # Release x86
 make test            # Testes da configuração selecionada
 ```
 
-As [regras de implementação](AGENT.md) cobrem Unicode, compatibilidade Windows, threads nativas e segurança do callback de áudio. Para verificar a interface, consulte o [guia de validação gráfica](docs/GUI-AUTOMATION.md).
+As [regras de implementação](AGENTS.md) cobrem Unicode, compatibilidade Windows, threads nativas e segurança do callback de áudio. Para verificar a interface, consulte o [guia de validação gráfica](docs/GUI-AUTOMATION.md).
 
-Para compilar, testar e gerar os quatro ZIPs com idiomas e licenças, execute `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-desktop.ps1`. O procedimento e a verificação dos pacotes estão no [guia da release desktop](docs/DESKTOP-RELEASE-2026-11-03.md).
+Para compilar, testar e gerar os quatro ZIPs com idiomas e licenças, execute `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-desktop.ps1`. O procedimento e a verificação dos pacotes estão no [guia da release desktop](docs/reports/DESKTOP-RELEASE-2026-11-03.md).
 
 </details>
 

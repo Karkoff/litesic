@@ -1,7 +1,7 @@
 # Evidências M8-T7 — seleção de idioma
 
 Execução local 11/10/2026, eventos UTC em 12/10. Relatório A–N:
-[M8-T7-LANGUAGE-SELECTION](../../M8-T7-LANGUAGE-SELECTION.md).
+[M8-T7-LANGUAGE-SELECTION](../../reports/M8-T7-LANGUAGE-SELECTION.md).
 
 - `manifest.json`: quatro executáveis finais (tamanho/SHA-256), 684 casos,
   métricas, origem e hash individual das capturas. 32 guardas separadas.

@@ -41,4 +41,4 @@ nos 1.980 switches de cada variante; isso não prova ausência absoluta de leaks
 Hash do executável e de cada captura, horários e processo: `manifest.json`.
 Eventos originais: `gui-events.jsonl`. Perfil pessoal não utilizado.
 
-[Relatório e limitações](../../M8-T6-I18N.md).
+[Relatório e limitações](../../reports/M8-T6-I18N.md).

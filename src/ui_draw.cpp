@@ -10,7 +10,7 @@ static D2D1_RECT_F Native(Rect r) { return D2D1::RectF(r.x,r.y,r.x+r.w,r.y+r.h);
 // All canvases share one factory, so Direct2D shares one Direct3D device among
 // their hardware DC render targets. A factory per canvas created one device per
 // window: about 16 MiB private, 150 handles and 35 driver threads each
-// (docs/PERFORMANCE-AUDIT.md). Every Canvas lives on the UI thread.
+// (docs/reports/PERFORMANCE-AUDIT.md). Every Canvas lives on the UI thread.
 static ID2D1Factory* sharedFactory = nullptr;
 static unsigned sharedFactoryUsers = 0;
 Canvas::~Canvas() { Reset(); }

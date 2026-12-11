@@ -150,7 +150,7 @@ static unsigned long long TitlePixels() {
     SelectObject(dc,old);DeleteObject(bitmap);DeleteDC(dc);ReleaseDC(window,screen);return hash;
 }
 // While the visualizer animates, its frame advances the long title. A second
-// timer stream doubled full-window repaints (docs/PERFORMANCE-AUDIT.md).
+// timer stream doubled full-window repaints (docs/reports/PERFORMANCE-AUDIT.md).
 static void visualizer_frame_drives_title_while_playing(){
     CHECK(Audio_TestInit(48000));PlayerPlayback().Clear();PlayerPlaylist().Add(FullPath(L"tests\\fixtures\\native-44100.wav"));
     PlayerPlaylist().At(0)->displayTitle=L"Título longo com acentuação e Unicode 音楽 — uma faixa que ultrapassa bastante o espaço disponível no LCD";

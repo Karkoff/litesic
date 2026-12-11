@@ -2,7 +2,7 @@
 
 A janela TEMAS preserva seleção e posição da lista ao aplicar um tema.
 A rolagem lateral atualiza somente sua região, com a pintura do fundo
-recortada para os controles filhos. Ver [ajustes e validação](PLAYLIST-FAVORITES-2026-10-11.md).
+recortada para os controles filhos. Ver [ajustes e validação](reports/PLAYLIST-FAVORITES-2026-10-11.md).
 
 Os botões ativos usam fundo claro com tonalidade do tema e texto/ícone escuro,
 incluindo shuffle, repeat, FFT/OSC e os atalhos VIZ/LISTA/EQ. O atalho EQ
@@ -10,13 +10,13 @@ acompanha a visibilidade do painel, independentemente de o DSP estar ON/OFF.
 Playlist e equalizador exibem apenas o nome do painel no cabeçalho; os
 comandos do EQ ficam à direita do rodapé, no padrão dos outros painéis.
 
-Auditoria integrada histórica: [M6](M6-INTEGRATED-VALIDATION-2026-10-11.md).
+Auditoria integrada histórica: [M6](reports/M6-INTEGRATED-VALIDATION-2026-10-11.md).
 EQ real implementado; referências ao painel indisponível abaixo pertencem
 ao histórico anterior à M6. Nesta auditoria não foram feitas capturas:
 paletas/contraste, seleção, persistência, parâmetros DSP e recursos foram
 verificados por testes; as assertivas automatizadas de pixels foram omitidas.
 Posteriormente o usuário informou o aceite visual final da M6; ver
-[encerramento](M6-CLOSEOUT-2026-10-11.md). Esse aceite não registra
+[encerramento](reports/M6-CLOSEOUT-2026-10-11.md). Esse aceite não registra
 aprovação individual dos 36 temas nem novas capturas.
 
 **Registro histórico da ampliação de temas em 11/10/2026: implementado e
@@ -26,7 +26,7 @@ visual não inicia M6 nem implementa DSP do equalizador.
 
 Atualização posterior: seletor e menus próprios agora usam a interface da
 aplicação; comandos da playlist foram para o rodapé e a seleção primária
-passou a persistir. [Relatório atual, nova rodada de testes e capturas](PLAYLIST-UI-2026-10-11.md).
+passou a persistir. [Relatório atual, nova rodada de testes e capturas](reports/PLAYLIST-UI-2026-10-11.md).
 A galeria e a tabela de memória desta página preservam a primeira etapa.
 
 ## Uso
@@ -187,7 +187,7 @@ byte a byte. A preferência inicial inexistente ficou em Original após os
 testes. [Comprovante](evidence/themes/restoration.json). Nenhuma playlist
 pessoal foi incluída no pacote. Na primeira etapa não houve commit ou push,
 conforme a restrição então vigente. O pedido posterior de ajustes autorizou
-a publicação conjunta; ver [relatório da entrega](PLAYLIST-UI-2026-10-11.md).
+a publicação conjunta; ver [relatório da entrega](reports/PLAYLIST-UI-2026-10-11.md).
 
 Houve tentativas descartadas: menu fechado antes da seleção; confirmação do
 ListBox usando um método que pertence ao ComboBox; clique de restauração

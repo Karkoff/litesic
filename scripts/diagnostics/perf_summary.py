@@ -1,4 +1,4 @@
-"""Markdown tables for docs/PERFORMANCE-AUDIT.md from build/perf/results (JSON lines)."""
+"""Markdown tables for docs/reports/PERFORMANCE-AUDIT.md from build/perf/results (JSON lines)."""
 import glob
 import json
 import os

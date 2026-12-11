@@ -3910,7 +3910,7 @@
     "pt-BR": "Reproduzir a faixa anterior",
     "en-US": "Play the previous track",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3918,7 +3918,7 @@
     "pt-BR": "Reproduzir a próxima faixa",
     "en-US": "Play the next track",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3926,7 +3926,7 @@
     "pt-BR": "Ativar reprodução aleatória",
     "en-US": "Enable shuffle",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3934,7 +3934,7 @@
     "pt-BR": "Desativar reprodução aleatória",
     "en-US": "Disable shuffle",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3942,7 +3942,7 @@
     "pt-BR": "Repetição desativada",
     "en-US": "Repeat: off",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3950,7 +3950,7 @@
     "pt-BR": "Repetir toda a playlist",
     "en-US": "Repeat the entire playlist",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3958,7 +3958,7 @@
     "pt-BR": "Repetir a faixa atual",
     "en-US": "Repeat the current track",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3966,7 +3966,7 @@
     "pt-BR": "Iniciar ou retomar a reprodução",
     "en-US": "Play or resume playback",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3974,7 +3974,7 @@
     "pt-BR": "Pausar a reprodução",
     "en-US": "Pause playback",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3982,7 +3982,7 @@
     "pt-BR": "Parar a reprodução",
     "en-US": "Stop playback",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3990,7 +3990,7 @@
     "pt-BR": "Ir para uma posição da faixa",
     "en-US": "Seek within the current track",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -3998,7 +3998,7 @@
     "pt-BR": "Volume: {value}%",
     "en-US": "Volume: {value}%",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4006,7 +4006,7 @@
     "pt-BR": "Balanço: {value} (−100 esquerda, +100 direita)",
     "en-US": "Balance: {value} (−100 left, +100 right)",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4014,7 +4014,7 @@
     "pt-BR": "Mostrar playlist",
     "en-US": "Show playlist",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4022,7 +4022,7 @@
     "pt-BR": "Ocultar playlist",
     "en-US": "Hide playlist",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4030,7 +4030,7 @@
     "pt-BR": "Mostrar equalizador",
     "en-US": "Show equalizer",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4038,7 +4038,7 @@
     "pt-BR": "Ocultar equalizador",
     "en-US": "Hide equalizer",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4046,7 +4046,7 @@
     "pt-BR": "Mostrar espectro de frequências",
     "en-US": "Show frequency spectrum",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4054,7 +4054,7 @@
     "pt-BR": "Mostrar forma de onda do áudio",
     "en-US": "Show audio waveform",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4062,7 +4062,7 @@
     "pt-BR": "Mostrar visualizador",
     "en-US": "Show visualizer",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4070,7 +4070,7 @@
     "pt-BR": "Ocultar visualizador",
     "en-US": "Hide visualizer",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4078,7 +4078,7 @@
     "pt-BR": "Minimizar o player",
     "en-US": "Minimize the player",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4086,7 +4086,7 @@
     "pt-BR": "Fechar esta janela",
     "en-US": "Close this window",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4094,7 +4094,7 @@
     "pt-BR": "Alternar tempo decorrido / restante",
     "en-US": "Switch elapsed / remaining time",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4102,7 +4102,7 @@
     "pt-BR": "Adicionar arquivos ou pasta",
     "en-US": "Add files or a folder",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4110,7 +4110,7 @@
     "pt-BR": "Remover as faixas selecionadas",
     "en-US": "Remove selected tracks",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4118,7 +4118,7 @@
     "pt-BR": "Abrir, salvar, ordenar ou limpar a playlist",
     "en-US": "Open, save, sort or clear the playlist",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4126,7 +4126,7 @@
     "pt-BR": "Mostrar todas as faixas",
     "en-US": "Show all tracks",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4134,7 +4134,7 @@
     "pt-BR": "Mostrar faixas favoritas",
     "en-US": "Show favorite tracks",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4142,7 +4142,7 @@
     "pt-BR": "Limpar pesquisa",
     "en-US": "Clear search",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4150,7 +4150,7 @@
     "pt-BR": "Pesquisar título, artista, álbum ou arquivo",
     "en-US": "Search title, artist, album or file",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4158,7 +4158,7 @@
     "pt-BR": "Selecionar; clique duplo para reproduzir",
     "en-US": "Select; double-click to play",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4166,7 +4166,7 @@
     "pt-BR": "Adicionar aos favoritos",
     "en-US": "Add to favorites",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4174,7 +4174,7 @@
     "pt-BR": "Remover dos favoritos",
     "en-US": "Remove from favorites",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4182,7 +4182,7 @@
     "pt-BR": "Rolar a lista",
     "en-US": "Scroll the list",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4190,7 +4190,7 @@
     "pt-BR": "Ativar o equalizador",
     "en-US": "Enable equalizer",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4198,7 +4198,7 @@
     "pt-BR": "Desativar o equalizador",
     "en-US": "Disable equalizer",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4206,7 +4206,7 @@
     "pt-BR": "Escolher um preset do equalizador",
     "en-US": "Choose an equalizer preset",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4214,7 +4214,7 @@
     "pt-BR": "Redefinir todos os ganhos para zero",
     "en-US": "Reset all gains to zero",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4222,7 +4222,7 @@
     "pt-BR": "Pré-amplificação: {gain} dB",
     "en-US": "Preamp: {gain} dB",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4230,7 +4230,7 @@
     "pt-BR": "{frequency} Hz — Ganho: {gain} dB",
     "en-US": "{frequency} Hz — Gain: {gain} dB",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4238,7 +4238,7 @@
     "pt-BR": "{frequency} Hz — Ganho: {gain} dB (indisponível nesta taxa de amostragem)",
     "en-US": "{frequency} Hz — Gain: {gain} dB (unavailable at this sample rate)",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4246,7 +4246,7 @@
     "pt-BR": "Selecionar e aplicar um tema",
     "en-US": "Select and apply a theme",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4254,7 +4254,7 @@
     "pt-BR": "Restaurar o tema padrão",
     "en-US": "Restore the default theme",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4262,7 +4262,7 @@
     "pt-BR": "Filtrar temas por categoria",
     "en-US": "Filter themes by category",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
@@ -4270,7 +4270,7 @@
     "pt-BR": "Detalhes da faixa; selecione texto para copiar",
     "en-US": "Track details; select text to copy",
     "original_locations": [
-      "docs/M8-T8-CONTROL-INVENTORY.md"
+      "docs/reports/M8-T8-CONTROL-INVENTORY.md"
     ]
   },
   {
