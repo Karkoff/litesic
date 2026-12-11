@@ -1,0 +1,44 @@
+{
+  "schema": "agentium.project/1",
+  "registryDir": "docs/architecture/registry",
+  "decisionsDir": "docs/decisions",
+  "plansDir": "docs/plans",
+  "changelog": "docs/releases",
+  "skillsDir": ".agents/skills",
+  "agentsMdMaxLines": 150,
+  "testing": {
+    "report": "artifacts/tests/junit.xml",
+    "levels": {
+      "rapido": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1 -Level rapido -Architecture 64 -TimeoutSec 60",
+        "timeoutSec": 120,
+        "when": "durante o trabalho e antes de cada commit (suites sem janelas, Release x64)"
+      },
+      "completo": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1 -Level completo -Architecture 64,32",
+        "timeoutSec": 900,
+        "when": "fim de tarefa com mudança de código (todas as suites, Release x64 e x86; exige desktop interativo)"
+      }
+    }
+  },
+  "cleanup": {
+    "protected": [],
+    "testOutputs": {
+      "dirs": [
+        "artifacts/tests"
+      ],
+      "keepLast": 3,
+      "keepFailedDays": 14,
+      "deleteAfterDays": 7
+    },
+    "temp": {
+      "deleteAfterDays": 14
+    }
+  },
+  "packs": [
+    "agentium-core"
+  ],
+  "preparedAt": "2026-12-11",
+  "testingDoc": "docs/DEVELOPMENT.md",
+  "docsIndex": "docs/README.md"
+}

@@ -18,3 +18,7 @@ __pycache__/
 # Historical validation evidence referenced by the player-adjustments manifest.
 !docs/evidence/player-adjustments/refine-build-*.log
 !docs/evidence/player-adjustments/refine-tests-*.log
+
+
+# Agentium: evidências de testes (fora do Git)
+artifacts/tests/

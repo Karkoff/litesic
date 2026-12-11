@@ -12,7 +12,7 @@ improvise um fluxo alternativo — siga os passos abaixo em ordem.
 
 Antes de qualquer coisa, leia (se ainda não estiverem no contexto):
 
-1. `AGENT.md` — regras de código, decisões técnicas, convenções.
+1. `AGENTS.md` — regras de código, decisões técnicas, comandos e convenções.
 2. `docs/ROADMAP.md` — índice das milestones.
 3. `docs/milestones/M<n>.md` correspondente à tarefa pedida (ID
    `M<n>-T<n>`) — contém o detalhamento, arquivos envolvidos, testes
@@ -26,7 +26,7 @@ o primeiro checkbox `- [ ]` não marcado, em ordem, percorrendo
 ## Passo 1 — Implementar
 
 Implemente exatamente o escopo da tarefa, respeitando as regras de
-`AGENT.md` (Unicode `...W`, sem `std::thread`/`std::mutex`, callback de
+`AGENTS.md` (Unicode `...W`, sem `std::thread`/`std::mutex`, callback de
 áudio nunca aloca/trava/mexe em janela, `_WIN32_WINNT=0x0601`).
 
 Não adiante escopo de tarefas futuras nem deixe a tarefa atual pela
@@ -36,10 +36,13 @@ metade.
 
 - Se a tarefa tem lógica pura testável (parsing, matemática de DSP, modelo
   de dados — ver `docs/ROADMAP.md`, cada tarefa indica quando há teste
-  unitário esperado), escreva/atualize o teste em `tests/` e rode
-  `make test`.
-- Sempre rode `make` (ou `make DEBUG=1`) e confirme que compila sem erros
-  nem warnings novos.
+  unitário esperado), escreva/atualize o teste em `tests/`.
+- Rode o perfil de testes pela ferramenta `executar_testes` do Agentium:
+  nível `rapido` durante o trabalho e `completo` (x64 + x86, com janelas) no
+  fim de tarefa com mudança de código. Sem a ferramenta, use
+  `./scripts/test.ps1 -Level <nivel>`; o JUnit fica em `artifacts/tests/`.
+- Compile as duas Release (`./scripts/dev.ps1 -Action build -Architecture 64`
+  e `-Architecture 32`) e confirme que não há erros nem warnings novos.
 - Se a tarefa é a **última tarefa de uma milestone marcada com 🖥️** no
   roadmap, isso ainda não substitui a validação manual do passo 4 — mas
   já rode o `.exe` uma vez você mesmo para conferir que não crasha
@@ -57,23 +60,28 @@ ajuda ao usuário:
 
 Só chegue aqui se compilação e testes estiverem 100% verdes.
 
-1. Em `docs/milestones/M<n>.md`, marque a tarefa concluída trocando
+1. Atualize o registro arquitetural (skill `architecture-registry`) se a
+   tarefa criou/alterou componente, dependência ou estado de atividade do
+   roadmap (`docs/architecture/registry/roadmap.json`, atividade `M<n>`), e
+   rode `node .agents/skills/architecture-registry/scripts/registry.mjs validate`.
+   Mudança de comportamento visível entra em `docs/releases/UNRELEASED.md`.
+2. Em `docs/milestones/M<n>.md`, marque a tarefa concluída trocando
    `- [ ] **M<n>-T<n> — ...`  por `- [x] **M<n>-T<n> — ...`. Se a tarefa
    era a última da milestone, marque também os itens do checklist em
    "Checkpoint da milestone" que já se confirmam (deixe os que exigem
    validação manual do usuário sem marcar até essa confirmação chegar).
-2. Commit incluindo o código da tarefa e essa atualização do checkbox:
+3. Commit incluindo o código da tarefa e essas atualizações:
 
 ```
 git add <arquivos da tarefa> docs/milestones/M<n>.md
-git commit -m "M<n>-T<n>: <resumo curto do que foi feito>"
+git commit -m "M<n>-T<n>: <resumo curto do que foi feito>"            -m "Architecture: <IDs dos componentes>" -m "Task: M<n>-T<n>"
 git push
 ```
 
 Adicione apenas os arquivos relevantes à tarefa (nunca `git add -A` sem
 checar `git status` antes). Nunca use `--no-verify`.
 
-Por preferência permanente do usuário, registrada em `AGENT.md` em
+Por preferência permanente do usuário, registrada em `AGENTS.md` em
 11/10/2026, commit e push devem ocorrer logo após concluir cada tarefa e
 suas verificações, sem nova confirmação, salvo instrução explícita posterior
 em contrário. Usar o remote/upstream da branch atual; não forçar push.
@@ -85,9 +93,9 @@ Se a tarefa que acabou de ser commitada é a **última tarefa de uma
 milestone** (conferir em `docs/milestones/M<n>.md` — todos os checkboxes
 `M<n>-T*` daquela milestone já marcados):
 
-1. Compile a versão mais recente (`make`).
+1. Compile as duas Release mais recentes (x64 e x86).
 2. Avise o usuário explicitamente: "Milestone M<n> concluída — abra
-   `build/LiteSic.exe` e valide antes de eu seguir para a próxima
+   `build/64/release/LiteSic.exe` (ou x86) e valide antes de eu seguir para a próxima
    milestone" (ou ofereça rodar você mesmo, se houver uma forma
    automatizada de abrir o app no ambiente).
 3. **Não inicie a próxima milestone sozinho** — espere confirmação do

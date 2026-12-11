@@ -1,0 +1,75 @@
+{
+  "schema": "agentium.skills-lock/1",
+  "skills": {
+    "agent-handoff": {
+      "catalogId": "agentium.agent-handoff",
+      "version": "1.0.0",
+      "hash": "1765c4b31ccff063d6b92c2542460a5efe8ba4ae753e494474ca41183e78965b",
+      "installedAt": 1796990993017,
+      "updatedAt": 1796990993017,
+      "targets": [
+        ".agents/skills"
+      ]
+    },
+    "architecture-registry": {
+      "catalogId": "agentium.architecture-registry",
+      "version": "1.0.0",
+      "hash": "5d15f6a5313a16e5f39ffaf6346a497e1054078177354b038110bc6bf6a6ab14",
+      "installedAt": 1796990993009,
+      "updatedAt": 1796990993009,
+      "targets": [
+        ".agents/skills"
+      ]
+    },
+    "delivery-audit": {
+      "catalogId": "agentium.delivery-audit",
+      "version": "1.0.0",
+      "hash": "db64c5b3223d1d1b46c3a84dff92bfdf3c0c51f58a3bf0f87cfeebe3c2e71cbc",
+      "installedAt": 1796990993013,
+      "updatedAt": 1796990993013,
+      "targets": [
+        ".agents/skills"
+      ]
+    },
+    "docs-maintenance": {
+      "catalogId": "agentium.docs-maintenance",
+      "version": "1.0.0",
+      "hash": "649e87e5b079815baaa10827ff04a51bfdd11e5d68014602c061191e3e4e84fb",
+      "installedAt": 1796990993004,
+      "updatedAt": 1796990993004,
+      "targets": [
+        ".agents/skills"
+      ]
+    },
+    "git-conventions": {
+      "catalogId": "agentium.git-conventions",
+      "version": "1.0.0",
+      "hash": "5baa9fd4e0f20f661e303da09773bd6f45cde8202f7f50a4ee8b6a900b85d8cf",
+      "installedAt": 1796990993006,
+      "updatedAt": 1796990993006,
+      "targets": [
+        ".agents/skills"
+      ]
+    },
+    "roadmap-planning": {
+      "catalogId": "agentium.roadmap-planning",
+      "version": "1.0.0",
+      "hash": "7bbdff4005b68a1eda273c1e4f5630008114cd56c5ce17cb2f0c2d1544145915",
+      "installedAt": 1796990993011,
+      "updatedAt": 1796990993011,
+      "targets": [
+        ".agents/skills"
+      ]
+    },
+    "testing-strategy": {
+      "catalogId": "agentium.testing-strategy",
+      "version": "1.2.0",
+      "hash": "7a8ba3488ed9c152e76656833a89ec937687c8055b33a472f64074da637b0172",
+      "installedAt": 1796990993015,
+      "updatedAt": 1796990993015,
+      "targets": [
+        ".agents/skills"
+      ]
+    }
+  }
+}
