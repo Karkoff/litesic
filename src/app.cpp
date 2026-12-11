@@ -30,7 +30,7 @@ static void InitDpiAwareness(void)
     if (hUser32 != NULL)
     {
         PFN_SetProcessDpiAwarenessContext pSetDpi =
-            (PFN_SetProcessDpiAwarenessContext)GetProcAddress(
+            (PFN_SetProcessDpiAwarenessContext)(void (*)(void))GetProcAddress(
                 hUser32, "SetProcessDpiAwarenessContext");
         if (pSetDpi != NULL)
         {

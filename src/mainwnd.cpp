@@ -184,7 +184,7 @@ static bool g_titleOverflow = false;
 static std::wstring g_scrollTitle;
 // While the visualizer animates, its frame also advances and repaints the title.
 // Two unsynchronized timers doubled full-window repaints: CPU 5% -> 10% playing
-// with a long title (docs/PERFORMANCE-AUDIT.md). Speed still uses elapsed time.
+// with a long title (docs/reports/PERFORMANCE-AUDIT.md). Speed still uses elapsed time.
 static bool g_scrollByVisualizer = false;
 static void UpdateScrollTimer(HWND hwnd) {
     bool scrolling=g_titleOverflow && IsWindowVisible(hwnd) && !IsIconic(hwnd);
@@ -258,49 +258,6 @@ static COLORREF ButtonColor(TitleBarButton btn)
     return BTN_BG_NORMAL;
 }
 
-/* Desenha um botão da titlebar na DC de memória. */
-static void DrawTitleButton(HDC hdc, TitleBarButton btn)
-{
-    RECT r{};
-    switch (btn)
-    {
-    case BTN_MINIMIZE:
-        r = { BTN_MINIMIZE_X, 2, BTN_MINIMIZE_X + BTN_SIZE, 2 + BTN_SIZE };
-        break;
-    case BTN_CLOSE:
-        r = { BTN_CLOSE_X, 2, BTN_CLOSE_X + BTN_SIZE, 2 + BTN_SIZE };
-        break;
-    default:
-        return;
-    }
-
-    HBRUSH brush = CreateSolidBrush(ButtonColor(btn));
-    FillRect(hdc, &r, brush);
-    DeleteObject(brush);
-
-    /* Desenhar ícone "—" (minimizar) ou "X" (fechar). */
-    if (btn == BTN_MINIMIZE)
-    {
-        HPEN pen = CreatePen(PS_SOLID, 1, Ui::NativeColor(Ui::Text));
-        HGDIOBJ oldPen = SelectObject(hdc, pen);
-        MoveToEx(hdc, r.left + 4, r.top + r.bottom / 2, NULL);
-        LineTo(hdc, r.right - 4, r.top + r.bottom / 2);
-        SelectObject(hdc, oldPen);
-        DeleteObject(pen);
-    }
-    else if (btn == BTN_CLOSE)
-    {
-        HPEN pen = CreatePen(PS_SOLID, 1, CLOSE_ICON_COLOR);
-        HGDIOBJ oldPen = SelectObject(hdc, pen);
-        MoveToEx(hdc, r.left + 4, r.top + 4, NULL);
-        LineTo(hdc, r.right - 4, r.top + r.bottom - 4);
-        MoveToEx(hdc, r.right - 4, r.top + 4, NULL);
-        LineTo(hdc, r.left + 4, r.top + r.bottom - 4);
-        SelectObject(hdc, oldPen);
-        DeleteObject(pen);
-    }
-}
-
 /* Redesenha apenas a região dos botões da titlebar. */
 static void InvalidateButtons(HWND hwnd)
 {
@@ -347,90 +304,6 @@ static const unsigned char g_dashChar[7] = {
 #define DIGIT_CHAR_W  11
 /* Altura de um dígito em pixels (7 linhas * 2px por linha). */
 #define DIGIT_CHAR_H  14
-
-/* Desenha um único caractere (dígito, ':' ou '-') no LCD.
- * ch: índice no font map (0-9 = dígitos, 10 = ':', 11 = '-').
- * x, y: posição do canto superior esquerdo. */
-static void DrawLcdChar(HDC hdc, int ch, int x, int y)
-{
-    if (ch < 0 || ch > 11)
-        return;
-
-    const unsigned char *fontData;
-    int rows = 7;
-
-    if (ch == 10) /* ':' */
-        fontData = g_colonChar;
-    else if (ch == 11) /* '-' */
-        fontData = g_dashChar;
-    else
-        fontData = g_digitFont[ch];
-
-    /* Desenhar cada linha do caractere como blocos de 2x2 pixels. */
-    for (int row = 0; row < rows; row++)
-    {
-        unsigned char bits = fontData[row];
-        for (int col = 0; col < 5; col++)
-        {
-            if (bits & (0x40 >> col)) /* bit ativo — dados ocupam bits 6..2 */
-            {
-                RECT cell = {
-                    x + col * DIGIT_CHAR_W / 5, y + row * DIGIT_CHAR_H / 7,
-                    x + (col + 1) * DIGIT_CHAR_W / 5 + 1,
-                    y + (row + 1) * DIGIT_CHAR_H / 7 + 1
-                };
-                HBRUSH brush = CreateSolidBrush(LCD_TEXT_COLOR);
-                FillRect(hdc, &cell, brush);
-                DeleteObject(brush);
-            }
-        }
-    }
-}
-
-/* Desenha a string de tempo no display LCD. */
-static void DrawLcdDisplay(HWND /*hwnd*/, HDC hdc, LPCWSTR timeStr)
-{
-    /* Fundo escuro do LCD. */
-    RECT lcdRect = { LCD_X, LCD_Y, LCD_X + LCD_W, LCD_Y + LCD_H };
-    HBRUSH bgBrush = CreateSolidBrush(LCD_BG_COLOR);
-    FillRect(hdc, &lcdRect, bgBrush);
-    DeleteObject(bgBrush);
-
-    /* Borda sutil. */
-    HPEN pen = CreatePen(PS_SOLID, 1, Ui::NativeColor(Ui::Border));
-    HGDIOBJ oldPen = SelectObject(hdc, pen);
-    HGDIOBJ oldBrush = SelectObject(hdc, GetStockObject(NULL_BRUSH));
-    Rectangle(hdc, lcdRect.left, lcdRect.top, lcdRect.right, lcdRect.bottom);
-    SelectObject(hdc, oldBrush);
-    SelectObject(hdc, oldPen);
-    DeleteObject(pen);
-
-    /* Desenhar cada caractere centralizado no LCD. */
-    int len = (int)wcslen(timeStr);
-    int totalWidth = len * DIGIT_CHAR_W;
-    int startX = LCD_X + (LCD_W - totalWidth) / 2;
-    int startY = LCD_Y + (LCD_H - DIGIT_CHAR_H) / 2;
-
-    /* Ajustar se o texto ultrapassar a área. */
-    if (startX < LCD_X + 2)
-        startX = LCD_X + 2;
-
-    for (int i = 0; i < len; i++)
-    {
-        wchar_t wc = timeStr[i];
-        int chIdx = -1;
-
-        if (wc >= L'0' && wc <= L'9')
-            chIdx = wc - L'0';
-        else if (wc == L':')
-            chIdx = 10;
-        else if (wc == L'-')
-            chIdx = 11;
-
-        if (chIdx >= 0)
-            DrawLcdChar(hdc, chIdx, startX + i * DIGIT_CHAR_W, startY);
-    }
-}
 
 /* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------ */
